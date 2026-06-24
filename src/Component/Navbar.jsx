@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { ShopContext } from "./Global"; // adjust path if needed
 
 function Navbar() {
+  const  data  = useContext(ShopContext);
+console.log("Shop Name from Context:", data); // Debugging line
   return (
     <nav
       style={{
@@ -11,7 +15,7 @@ function Navbar() {
         backgroundColor: "lightblue",
       }}
     >
-      <h2>Ram Ram  Collection</h2>
+      <h2>{shopName}</h2>
 
       <div style={{ display: "flex", gap: "20px" }}>
         <Link to="/" style={{ textDecoration: "none", color: "black" }}>

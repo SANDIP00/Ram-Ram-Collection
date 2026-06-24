@@ -1,19 +1,29 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import axios from "axios";
+import Loading from "../Component/Loading";
 
 function ProductDetails() {
   const { id } = useParams();
 
   const [product, setProduct] = useState({});
+   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`https://dummyjson.com/products/${id}`)
-      .then((response) => response.json())
-      .then((data) => {
-        setProduct(data);
+    setLoading(true);
+
+    axios.get(`https://dummyjson.com/products/${id}`)
+      .then((res) => {
+        setProduct(res.data);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, [id]);
 
+   if (loading) {
+    return <Loading />;
+  }
   return (
     <div
       style={{

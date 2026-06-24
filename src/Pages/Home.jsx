@@ -10,6 +10,7 @@ function Home() {
     fetch("https://dummyjson.com/products")
       .then((response) => response.json())
       .then((data) => {
+        console.log(data); // Log the fetched products to the console
         setProducts(data.products);
       });
   }, []);
